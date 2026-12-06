@@ -1,0 +1,10 @@
+
+# COMUNICACION HTTP POST CON THINGSPEAK
+
+thingspeak_update:
+  url: "https://api.thingspeak.com/update"
+  method: POST
+  headers:
+    THINGSPEAKAPIKEY: !secret thingspeak_write_api_key
+    Content-Type: "application/x-www-form-urlencoded"
+  payload: "field1={{ distancia | float }}"

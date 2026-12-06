@@ -1,0 +1,18 @@
+
+# AUTOMATIZACION: ENVIO DE DISTANCIA A THINGSPEAK
+
+- id: enviar_distancia_thingspeak
+  alias: Enviar distancia a ThingSpeak
+  description: Envia la medicion del HC-SR04 cada 15 segundos
+  trigger:
+    - platform: time_pattern
+      seconds: "/15"
+
+  condition: []
+
+  action:
+    - service: rest_command.thingspeak_update
+      data:
+        distancia: "{{ states('sensor.distancia_hc_s04') }}"
+
+  mode: single

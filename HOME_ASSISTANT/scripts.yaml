@@ -1,0 +1,11 @@
+
+# SCRIPT PARA ENVIAR DISTANCIA A THINGSPEAK
+
+enviar_distancia_manual:
+  alias: Enviar distancia manualmente
+  description: Envia la distancia actual del sensor a ThingSpeak
+  sequence:
+    - service: rest_command.thingspeak_update
+      data:
+        distancia: "{{ states('sensor.distancia_hc_s04') | float(0) }}"
+  mode: single

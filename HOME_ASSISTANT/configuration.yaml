@@ -1,0 +1,13 @@
+
+# CONFIGURACION PRINCIPAL - HOME ASSISTANT
+
+default_config:
+
+# Automatizaciones del proyecto
+automation: !include automations.yaml
+
+# Scripts del proyecto
+script: !include scripts.yaml
+
+# Comunicacion HTTP con ThingSpeak
+rest_command: !include rest_command.yaml

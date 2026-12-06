@@ -1,0 +1,60 @@
+esphome:
+  name: sensor-ultrasonico
+  friendly_name: Sensor ultrasonico
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+
+ota:
+  - platform: esphome
+    encryption:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+  ap:
+    ssid: "Sensor-Ultrasonico"
+    password: !secret ap_password
+
+captive_portal:
+
+i2c:
+  sda: GPIO21
+  scl: GPIO22
+  scan: true
+  frequency: 100kHz
+
+sensor:
+  - platform: ultrasonic
+    trigger_pin: GPIO5
+    echo_pin: GPIO18
+    name: "Distancia HC-SR04"
+    id: distancia_hcsr04
+    update_interval: 1s
+    unit_of_measurement: "cm"
+    accuracy_decimals: 1
+    filters:
+      - multiply: 100
+
+display:
+  - platform: lcd_pcf8574
+    dimensions: 16x2
+    address: 0x27
+    update_interval: 1s
+    lambda: |-
+      it.print(0, 0, "Distancia:");
+      if (isnan(id(distancia_hcsr04).state)) {
+        it.print(0, 1, "Midiendo...");
+      } else {
+        it.printf(0, 1, "%.1f cm",
+                  id(distancia_hcsr04).state);
+      }

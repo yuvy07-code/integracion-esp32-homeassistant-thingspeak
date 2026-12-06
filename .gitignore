@@ -1,0 +1,13 @@
+
+# Credenciales y secretos
+**/secrets.yaml
+.env
+.env.*
+
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]
+
+# Archivos temporales de Windows
+Thumbs.db
+Desktop.ini
